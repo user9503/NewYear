@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 For My Queen 🎀 | V4 Smooth</title>
+    <style>
+        /* Pro-Max UI with Zero Lag Performance */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff85a1;
+            --bg-light: #fff5f7;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Optimized Background (GPU Accelerated) --- */
+        .mesh-bg {
+            position: absolute;
+            width: 100%; height: 100%;
+            z-index: 1;
+            /* Using CSS gradients instead of heavy blobs for 0 lag */
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(255, 77, 109, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(255, 133, 161, 0.05) 0%, transparent 40%);
+        }
+
+        /* --- Falling Elements (Hardware Accelerated) --- */
+        .falling-item {
+            position: absolute;
+            top: -10vh;
+            z-index: 2;
+            pointer-events: none;
+            animation: fallItem linear forwards;
+            will-change: transform; /* Boosts performance */
+        }
+
+        @keyframes fallItem {
+            to { transform: translateY(115vh) rotate(360deg); }
+        }
+
+        /* --- Main UI Container --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 380px;
+            will-change: transform;
+        }
+
+        .luxury-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid white;
+            border-radius: 40px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(255, 77, 109, 0.1);
+            transition: transform 0.1s ease-out; /* Super fast response */
+        }
+
+        .card-header-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .message-area {
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .message-text {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #444;
+            transition: 0.3s;
+        }
+
+        /* --- Pro Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(0,0,0,0.04);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Buttons --- */
+        .btn-pro {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-pro:active { transform: scale(0.96); }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <div class="container" id="tilt-box">
+        <div id="screen-start" class="luxury-card fade-in">
+            <span class="card-header-icon">🎁</span>
+            <h1 class="title">Hey Pookie!</h1>
+            <p class="subtitle">A Magical Journey Awaits</p>
+            <p style="color: #666; margin-bottom: 25px; font-size: 15px;">Are you ready for the magic 2026 is bringing into our lives? ❤️</p>
+            <button class="btn-pro" onclick="startApp()">Open My Heart 🎀</button>
+        </div>
+
+        <div id="screen-main" class="luxury-card hidden">
+            <div class="progress-container"><div id="bar" class="progress-bar"></div></div>
+            <span id="main-icon" class="card-header-icon">💖</span>
+            <div class="message-area"><p id="message-text" class="message-text"></p></div>
+            <button id="btn-next" class="btn-pro" onclick="nextMessage()">Next Memory ✨</button>
+        </div>
+
+        <div id="screen-final" class="luxury-card hidden">
+            <span class="card-header-icon">💐</span>
+            <h1 class="title">Happy New Year!</h1>
+            <p class="subtitle">My Wife • 2026</p>
+            <p class="message-text" style="margin: 20px 0;">Let's make 2026 a year of love and infinite beautiful moments. I love you so much! ❤️</p>
+            <button class="btn-pro" onclick="location.reload()">Relive the Magic 🎀</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "২০২6 শুরু করছি তোমার হাত ধরে—এই নতুন বছরটাও আগের সব বছরের চেয়ে বেশি ভালোবাসায় ভরা হোক ❤️✨",
+            "নতুন বছর, নতুন স্বপ্ন… আর প্রতিটা স্বপ্নে শুধু তুমি 💕 Happy New Year 2026!",
+            "গত বছরের সব ভালো মুহূর্তের চেয়েও সুন্দর হোক আমাদের ২০২6 💖 Happy New Year!",
+            "2026 হোক আমাদের—হাসি, ভালোবাসা আর অসংখ্য স্মৃতিতে ভরা 🥰🎆",
+            "নতুন বছর বদলাতে পারে ক্যালেন্ডার, কিন্তু তোমার জন্য আমার ভালোবাসা বদলাবে না—Happy New Year 2026 💞",
+            "২০২6–এর প্রতিটা সকাল শুরু হোক তোমার মেসেজ দিয়ে, আর প্রতিটা রাত শেষ হোক তোমার কথা ভেবে ❤️✨",
+            "নতুন বছর, নতুন অধ্যায়—আর সেই গল্পের নায়িকা তুমি 💖📖",
+            "2026 আসুক বা যাক, আমার প্রিয় মানুষটা তুমি-ই 🥰🎆",
+            "২০২6–এও আমার সবচেয়ে বড় সৌভাগ্য তুমি 💕 Happy New Year!",
+            "New Year 2026, same love, same you, infinite happiness ❤️✨"
+        ];
+
+        const icons = ['💖', '🌸', '✨', '🎀', '🍭', '🧸', '🍬', '🥂', '🌹', '👑'];
+        let currentIdx = 0;
+
+        function startApp() {
+            transition('screen-start', 'screen-main');
+            updateContent();
+        }
+
+        function nextMessage() {
+            if (currentIdx < messages.length - 1) {
+                currentIdx++;
+                updateContent();
+                spawn(5); // Small burst
+            } else {
+                transition('screen-main', 'screen-final');
+            }
+        }
+
+        function updateContent() {
+            const textEl = document.getElementById('message-text');
+            const iconEl = document.getElementById('main-icon');
+            const bar = document.getElementById('bar');
+            
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                textEl.innerText = messages[currentIdx];
+                iconEl.innerText = icons[currentIdx];
+                textEl.style.opacity = '1';
+                bar.style.width = ((currentIdx + 1) / messages.length) * 100 + '%';
+                if(currentIdx === messages.length - 1) document.getElementById('btn-next').innerText = "Final Surprise 💐";
+            }, 200);
+        }
+
+        function transition(h, s) {
+            document.getElementById(h).classList.add('hidden');
+            const showEl = document.getElementById(s);
+            showEl.classList.remove('hidden');
+            showEl.classList.add('fade-in');
+        }
+
+        // Optimized Falling Items
+        function spawn(count) {
+            for(let i=0; i<count; i++) {
+                const item = document.createElement('div');
+                item.className = 'falling-item';
+                item.innerText = ['🌸', '🎀', '💖', '✨'][Math.floor(Math.random()*4)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = '20px';
+                item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 6000);
+            }
+        }
+        setInterval(() => spawn(1), 1500); // Constant low-load falling
+
+        // Smooth Tilt Effect (Optimized)
+        const tiltBox = document.getElementById('tilt-box');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 30;
+            const y = (window.innerHeight / 2 - e.pageY) / 30;
+            tiltBox.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>
